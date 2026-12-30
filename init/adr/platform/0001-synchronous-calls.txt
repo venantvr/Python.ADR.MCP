@@ -1,0 +1,16 @@
+# 1. Services talk to each other through synchronous calls
+
+Status: accepted
+Date: 2025-03-10
+
+## Context
+Three services, a single team, little traffic.
+
+## Decision
+Each service calls the REST API of the others.
+
+## Rejected options
+- Message bus: too much to operate for three services.
+
+## Consequences
+When a service is down, the ones that call it are down too.

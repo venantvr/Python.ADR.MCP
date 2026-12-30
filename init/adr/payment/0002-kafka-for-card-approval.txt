@@ -1,0 +1,17 @@
+# 2. Use Kafka to request card approval
+
+Status: rejected
+Date: 2026-02-12
+
+## Context
+The company now uses domain events (platform#2). Should the card approval request also go through the bus?
+
+## Decision
+No. The customer is waiting in front of the screen: approval stays a synchronous call to the bank.
+Payment still publishes PaymentAccepted once the answer is known.
+
+## Rejected options
+- Request and answer through Kafka: 2 to 5 seconds more in our tests, and 4% of carts abandoned.
+
+## Consequences
+Do not propose this again unless the bank offers an asynchronous API.

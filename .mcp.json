@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "store-adr-ro": {
+      "command": "./.venv/bin/python",
+      "args": [
+        "mcp_adr_ro.py"
+      ],
+      "env": {
+        "FORGE_URL": "http://127.0.0.1:13000",
+        "FORGE_ORG": "shop",
+        "FORGE_TOKEN_FILE": ".ro-token"
+      }
+    }
+  }
+}

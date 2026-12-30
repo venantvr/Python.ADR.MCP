@@ -1,0 +1,18 @@
+# 2. Services exchange domain events
+
+Status: accepted
+Date: 2026-01-20
+Replaces: platform#1
+
+## Context
+Six services and four teams. An outage in Shipping was blocking Sales.
+
+## Decision
+Each service publishes its business facts on a Kafka-compatible bus. The others subscribe.
+
+## Rejected options
+- Keep synchronous calls and add retries: the outage still spreads, only more slowly.
+- Shared database: every team would depend on the tables of the others.
+
+## Consequences
+Data is up to date after a short delay. Screens must accept it.
